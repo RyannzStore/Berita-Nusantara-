@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berita Nusantara - Portal Berita Indonesia Terpercaya</title>
+<meta name="description" content="Portal berita Indonesia terpercaya, terkini, dan terlengkap. Nasional, Ekonomi, Teknologi, Olahraga, dan lebih banyak lagi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --red: #CC0000;
+  --red-dark: #990000;
+  --red-light: #FF1A1A;
+  --white: #FFFFFF;
+  --gray-50: #F8F9FA;
+  --gray-100: #F1F3F4;
+  --gray-200: #E8EAED;
+  --gray-300: #DADCE0;
+  --gray-400: #BDC1C6;
+  --gray-500: #9AA0A6;
+  --gray-600: #6B7280;
+  --gray-700: #444F5B;
+  --gray-800: #2C3338;
+  --gray-900: #1A1D20;
+  --blue: #1A56DB;
+  --blue-light: #3B82F6;
+  --text-primary: #1A1D20;
+  --text-secondary: #444F5B;
+  --text-muted: #6B7280;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F9FA;
+  --bg-card: #FFFFFF;
+  --border: #E8EAED;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.1), 0 4px 10px rgba(0,0,0,0.05);
+  --radius: 6px;
+  --radius-lg: 10px;
+  --transition: 0.2s ease;
+}
+
+[data-theme="dark"] {
+  --text-primary: #E8EAED;
+  --text-secondary: #BDC1C6;
+  --text-muted: #9AA0A6;
+  --bg-primary: #0F1114;
+  --bg-secondary: #1A1D20;
+  --bg-card: #1E2227;
+  --border: #2C3338;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ===== SCROLL PROGRESS ===== */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--red), #FF6B6B);
+  z-index: 9999; transition: width 0.1s;
+}
+
+/* ===== BREAKING NEWS ===== */
+.breaking-bar {
+  background: var(--red);
+  color: white;
+  padding: 7px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.breaking-label {
+  background: var(--red-dark);
+  padding: 2px 14px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 0;
+  position: relative;
+  z-index: 1;
+}
+.breaking-label::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 0;
+  width: 0;
+  height: 100%;
+  border-left: 10px solid var(--red-dark);
+  border-top: 25px solid transparent;
+  border-bottom: 25px solid transparent;
+}
+.breaking-ticker {
+  overflow: hidden;
+  flex: 1;
+  white-space: nowrap;
+  padding-left: 20px;
+}
+.breaking-ticker-inner {
+  display: inline-block;
+  animation: ticker 40s linear infinite;
+  font-size: 13px;
+  font-weight: 500;
+}
+.breaking-ticker-inner span { margin-right: 60px; }
+.breaking-ticker-inner span::before {
+  content: '● ';
+  opacity: 0.7;
+  font-size: 8px;
+  vertical-align: middle;
+}
+@keyframes ticker {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: var(--gray-900);
+  color: var(--gray-400);
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.top-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.top-bar-left { display: flex; gap: 16px; align-items: center; }
+.top-bar-left span { display: flex; align-items: center; gap: 5px; }
+.top-bar-right { display: flex; gap: 14px; align-items: center; }
+.top-bar-right a:hover { color: white; }
+.social-icon { font-size: 14px; }
+
+/* ===== HEADER ===== */
+header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+  transition: background 0.3s;
+}
+.header-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--red);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: white;
+  font-family: 'Playfair Display', serif;
+}
+.logo-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+.logo-text h1 span { color: var(--red); }
+.logo-text p {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.header-search {
+  flex: 1;
+  max-width: 360px;
+  position: relative;
+}
+.header-search input {
+  width: 100%;
+  padding: 9px 40px 9px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 13.5px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.header-search input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(204,0,0,0.1);
+}
+.header-search input::placeholder { color: var(--text-muted); }
+.search-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 15px;
+  padding: 2px;
+}
+.search-btn:hover { color: var(--red); }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.dark-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+  color: var(--text-secondary);
+}
+.dark-toggle:hover { background: var(--red); color: white; border-color: var(--red); }
+.subscribe-btn {
+  padding: 8px 18px;
+  background: var(--red);
+  color: white;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+}
+.subscribe-btn:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(204,0,0,0.3); }
+
+/* ===== NAV ===== */
+nav {
+  background: var(--gray-900);
+  border-bottom: 2px solid var(--red);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.nav-inner a {
+  color: #BDC1C6;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 11px 14px;
+  display: block;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+  position: relative;
+  white-space: nowrap;
+}
+.nav-inner a:hover, .nav-inner a.active {
+  color: white;
+  background: rgba(255,255,255,0.06);
+}
+.nav-inner a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--red);
+}
+.hamburger {
+  display: none;
+  color: white;
+  font-size: 20px;
+  padding: 10px;
+  margin-left: auto;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.page-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section { margin-bottom: 32px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero-main {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  position: relative;
+  overflow: hidden;
+  background: var(--gray-900);
+  min-height: 460px;
+  cursor: pointer;
+}
+.hero-main:hover .hero-img { transform: scale(1.03); }
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0; left: 0;
+  transition: transform 0.5s ease;
+}
+.hero-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px 24px;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
+  color: white;
+}
+.hero-cat {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.75);
+  flex-wrap: wrap;
+}
+.hero-meta span { display: flex; align-items: center; gap: 4px; }
+.hero-secondary {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.hero-secondary:hover { background: var(--bg-secondary); }
+.hero-secondary .sec-img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+}
+.hero-secondary .sec-body { padding: 14px 16px; }
+.hero-secondary .sec-cat {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.hero-secondary .sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.hero-secondary .sec-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ===== ARTICLE BODY ===== */
+.article-full { background: var(--bg-card); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 28px; }
+.article-header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 22px; }
+.article-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FEE2E2;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+[data-theme="dark"] .article-cat-badge { background: rgba(204,0,0,0.15); }
+.article-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+.article-subtitle {
+  font-size: 16.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.article-byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.byline-left { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), #FF6B6B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.author-info strong { display: block; font-size: 14px; color: var(--text-primary); }
+.author-info span { font-size: 12px; color: var(--text-muted); }
+.article-stats { display: flex; gap: 16px; font-size: 12.5px; color: var(--text-muted); align-items: center; }
+.article-stats span { display: flex; align-items: center; gap: 4px; }
+.share-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.share-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-right: 4px; }
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: 1.5px solid var(--border);
+  color: var(--text-secondary);
+}
+.share-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.share-btn.fb { border-color: #1877F2; color: #1877F2; }
+.share-btn.fb:hover { background: #1877F2; color: white; }
+.share-btn.tw { border-color: #000; color: #000; }
+.share-btn.tw:hover { background: #000; color: white; }
+[data-theme="dark"] .share-btn.tw { border-color: var(--border); color: var(--text-secondary); }
+.share-btn.wa { border-color: #25D366; color: #25D366; }
+.share-btn.wa:hover { background: #25D366; color: white; }
+.share-btn.copy { border-color: var(--blue); color: var(--blue); }
+.share-btn.copy:hover { background: var(--blue); color: white; }
+.bookmark-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.bookmark-btn:hover, .bookmark-btn.active { background: var(--red); border-color: var(--red); color: white; }
+
+/* ===== ARTICLE CONTENT ===== */
+.article-featured-img { border-radius: var(--radius); overflow: hidden; margin-bottom: 8px; }
+.article-featured-img img { width: 100%; max-height: 420px; object-fit: cover; }
+.img-caption { font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 22px; font-style: italic; padding: 0 10px; }
+.article-body { font-size: 16px; line-height: 1.85; color: var(--text-primary); }
+.article-body p { margin-bottom: 18px; }
+.article-body h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 28px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--red);
+}
+.article-body blockquote {
+  border-left: 4px solid var(--red);
+  margin: 24px 0;
+  padding: 14px 20px;
+  background: var(--bg-secondary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 16.5px;
+  font-style: italic;
+  color: var(--text-secondary);
+  position: relative;
+}
+.article-body blockquote cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--red);
+}
+.data-box {
+  background: linear-gradient(135deg, var(--gray-900), #1a2440);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin: 24px 0;
+}
+.data-box h3 { font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px; }
+.data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.data-item { text-align: center; }
+.data-num { font-size: 28px; font-weight: 800; color: var(--red-light); font-family: 'Playfair Display', serif; }
+.data-label { font-size: 11.5px; color: var(--gray-400); margin-top: 4px; }
+.highlight-box {
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 20px 0;
+  font-size: 15px;
+  color: #92400E;
+}
+[data-theme="dark"] .highlight-box { background: rgba(252,211,77,0.1); border-color: rgba(252,211,77,0.3); color: #FCD34D; }
+.article-tags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tags-label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.tag {
+  padding: 4px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.tag:hover { background: var(--red); border-color: var(--red); color: white; }
+
+/* ===== RELATED ARTICLES ===== */
+.related-section { background: var(--bg-card); border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 28px; }
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-heading::before {
+  content: '';
+  width: 4px;
+  height: 22px;
+  background: var(--red);
+  border-radius: 2px;
+  display: inline-block;
+}
+.related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--red); }
+.card-img {
+  width: 90px;
+  height: 68px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.card-body { flex: 1; min-width: 0; }
+.card-cat { font-size: 10px; font-weight: 700; color: var(--red); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.card-title { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--text-primary); margin-bottom: 6px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.card-date { font-size: 11px; color: var(--text-muted); }
+
+/* ===== NEWS GRID ===== */
+.news-grid-section { background: var(--bg-card); border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 28px; }
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.news-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.news-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.news-card-img { width: 100%; height: 160px; object-fit: cover; transition: transform 0.4s ease; }
+.news-card:hover .news-card-img { transform: scale(1.04); }
+.news-card-img-wrap { overflow: hidden; }
+.news-card-body { padding: 14px 16px; }
+.news-card-cat { font-size: 10px; font-weight: 700; color: var(--red); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
+.news-card-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--text-primary); margin-bottom: 8px; font-family: 'Playfair Display', serif; }
+.news-card-excerpt { font-size: 13px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 10px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.news-card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); }
+
+/* ===== COMMENTS ===== */
+.comments-section { background: var(--bg-card); border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 28px; }
+.comment-form { margin-bottom: 24px; }
+.comment-form input, .comment-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.comment-form input:focus, .comment-form textarea:focus { border-color: var(--red); }
+.comment-form textarea { resize: vertical; min-height: 80px; }
+.comment-submit {
+  padding: 9px 22px;
+  background: var(--red);
+  color: white;
+  border-radius: 50px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.comment-submit:hover { background: var(--red-dark); }
+.comment-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.comment-item:last-child { border-bottom: none; }
+.comment-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.comment-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.comment-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.comment-time { font-size: 11.5px; color: var(--text-muted); margin-left: auto; }
+.comment-text { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.comment-actions { margin-top: 6px; display: flex; gap: 14px; }
+.comment-action { font-size: 12px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+.comment-action:hover { color: var(--red); }
+
+/* ===== SIDEBAR ===== */
+.sidebar { display: flex; flex-direction: column; gap: 20px; }
+.widget {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.widget-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.widget-title .wt-icon { font-size: 15px; }
+
+/* Popular */
+.popular-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.popular-item:last-child { border-bottom: none; }
+.popular-item:hover { transform: translateX(3px); }
+.pop-num {
+  width: 26px;
+  height: 26px;
+  background: var(--red);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.pop-num.two { background: var(--gray-700); }
+.pop-num.three { background: var(--gray-500); }
+.pop-title { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.4; margin-bottom: 4px; }
+.pop-meta { font-size: 11px; color: var(--text-muted); }
+
+/* Trending */
+.trend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.trend-item:last-child { border-bottom: none; }
+.trend-item:hover .trend-title { color: var(--red); }
+.trend-rank { font-size: 18px; font-weight: 800; color: var(--gray-300); font-family: 'Playfair Display', serif; min-width: 24px; }
+.trend-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.trend-count { font-size: 11px; color: var(--text-muted); margin-left: auto; white-space: nowrap; }
+
+/* Weather */
+.weather-widget { text-align: center; padding: 8px 0; }
+.weather-city { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.weather-icon { font-size: 42px; margin-bottom: 6px; }
+.weather-temp { font-size: 36px; font-weight: 700; color: var(--text-primary); font-family: 'Playfair Display', serif; }
+.weather-temp sup { font-size: 18px; font-weight: 400; }
+.weather-desc { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.weather-extra { display: flex; justify-content: center; gap: 18px; margin-top: 14px; font-size: 12.5px; color: var(--text-muted); }
+.weather-extra span { display: flex; align-items: center; gap: 4px; }
+
+/* Exchange */
+.exchange-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.exchange-item:last-child { border-bottom: none; }
+.exchange-flag { margin-right: 6px; }
+.exchange-cur { font-weight: 600; color: var(--text-primary); }
+.exchange-val { font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); font-size: 13px; }
+.exchange-chg { font-size: 11.5px; font-weight: 600; margin-left: 8px; }
+.chg-up { color: #16A34A; }
+.chg-dn { color: var(--red); }
+
+/* Hashtags */
+.hashtags { display: flex; flex-wrap: wrap; gap: 8px; }
+.hashtag {
+  padding: 5px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.hashtag:hover { background: var(--blue); color: white; border-color: var(--blue); }
+.hashtag strong { color: var(--text-muted); font-weight: 400; font-size: 11px; margin-left: 3px; }
+
+/* Newsletter */
+.newsletter-widget { background: linear-gradient(135deg, var(--gray-900), #1a2440); color: white; border: none; }
+.newsletter-widget .widget-title { color: white; border-bottom-color: var(--red); }
+.newsletter-widget p { font-size: 13px; color: var(--gray-400); margin-bottom: 14px; line-height: 1.6; }
+.newsletter-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.07);
+  color: white;
+  font-size: 13.5px;
+  font-family: inherit;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.newsletter-input:focus { border-color: var(--red); }
+.newsletter-input::placeholder { color: rgba(255,255,255,0.4); }
+.newsletter-submit {
+  width: 100%;
+  padding: 10px;
+  background: var(--red);
+  color: white;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.newsletter-submit:hover { background: var(--red-dark); }
+
+/* Editor picks */
+.editor-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+.editor-item:last-child { border-bottom: none; }
+.editor-item:hover { transform: translateX(3px); }
+.editor-thumb { width: 68px; height: 50px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
+.editor-title { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.4; margin-bottom: 4px; }
+.editor-meta { font-size: 11px; color: var(--text-muted); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--gray-900);
+  color: var(--gray-400);
+  margin-top: 48px;
+}
+.footer-top {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr;
+  gap: 36px;
+}
+.footer-brand .logo { margin-bottom: 14px; }
+.footer-brand .logo-text h1 { color: white; }
+.footer-brand p { font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+.footer-social { display: flex; gap: 10px; }
+.fsoc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+  color: var(--gray-400);
+}
+.fsoc:hover { background: var(--red); border-color: var(--red); color: white; }
+.footer-col h4 { color: white; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-col ul li { margin-bottom: 9px; }
+.footer-col ul li a { font-size: 13px; color: var(--gray-400); transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
+.footer-col ul li a::before { content: '›'; color: var(--red); font-size: 16px; line-height: 1; }
+.footer-col ul li a:hover { color: white; }
+.footer-mid {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 18px 0;
+}
+.footer-mid-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-links a { font-size: 12.5px; color: var(--gray-500); transition: color 0.2s; }
+.footer-links a:hover { color: white; }
+.footer-certif { display: flex; gap: 10px; align-items: center; }
+.cert-badge {
+  padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--gray-500);
+  font-family: 'JetBrains Mono', monospace;
+}
+.footer-bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-copy { font-size: 12.5px; color: var(--gray-600); }
+.footer-copy a { color: var(--gray-500); }
+.footer-copy a:hover { color: white; }
+.footer-secret {
+  font-size: 10px;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: color 0.3s;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+  user-select: none;
+}
+.footer-secret:hover { color: var(--gray-500); }
+
+/* ===== BACK TO TOP ===== */
+#back-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  background: var(--red);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(204,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 500;
+  cursor: pointer;
+}
+#back-top.visible { opacity: 1; pointer-events: all; }
+#back-top:hover { background: var(--red-dark); transform: translateY(-3px); }
+
+/* ===== TOASTS ===== */
+.toast-container { position: fixed; bottom: 80px; right: 28px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  background: var(--gray-900);
+  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  box-shadow: var(--shadow-lg);
+  border-left: 3px solid var(--red);
+  animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+  max-width: 260px;
+}
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; transform: translateX(20px); } }
+
+/* ===== DEMO MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  max-width: 440px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.95);
+  transition: transform 0.3s;
+  border: 1px solid var(--border);
+}
+.modal-overlay.open .modal-box { transform: scale(1); }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; }
+.modal-body { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 18px; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; }
+.modal-close-btn { padding: 8px 18px; border-radius: 50px; font-size: 13.5px; background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-secondary); transition: all 0.2s; }
+.modal-close-btn:hover { background: var(--border); }
+
+/* ===== IMAGE PLACEHOLDERS (CSS-generated) ===== */
+.img-placeholder {
+  background: linear-gradient(135deg, #1a1d20 0%, #2c3338 50%, #1a2440 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.img-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.01) 10px, rgba(255,255,255,0.01) 20px);
+}
+.img-placeholder span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+/* ===== FADE-IN ANIMATION ===== */
+.fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+
+/* ===== LOAD MORE ===== */
+.load-more-wrap { text-align: center; margin-top: 24px; }
+.load-more-btn {
+  padding: 11px 32px;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  background: var(--bg-card);
+}
+.load-more-btn:hover { border-color: var(--red); color: var(--red); background: var(--bg-secondary); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-main { min-height: 300px; }
+  .hero-secondary { grid-column: 1; grid-row: auto; }
+  .nav-inner { overflow-x: auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .related-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .sidebar { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .data-grid { grid-template-columns: 1fr 1fr; }
+  .header-main { flex-wrap: wrap; }
+  .header-search { order: 3; max-width: 100%; width: 100%; }
+  .article-title { font-size: 23px; }
+  .article-full { padding: 20px 16px; }
+  .related-section, .news-grid-section, .comments-section { padding: 18px 16px; }
+  .subscribe-btn { display: none; }
+  .top-bar { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size: 19px; }
+  .article-title { font-size: 20px; }
+  .breaking-label { font-size: 10px; padding: 2px 10px; }
+  .footer-mid-inner { flex-direction: column; align-items: flex-start; }
+  .footer-links { gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-left">
+      <span>📅 Kamis, 11 Juni 2026</span>
+      <span>🕐 WIB 07:42</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="#">Masuk</a>
+      <a href="#">Daftar</a>
+      <a href="#" class="social-icon" title="Facebook">fb</a>
+      <a href="#" class="social-icon" title="Twitter/X">𝕏</a>
+      <a href="#" class="social-icon" title="Instagram">ig</a>
+      <a href="#" class="social-icon" title="YouTube">yt</a>
+    </div>
+  </div>
+</div>
+
+<!-- BREAKING NEWS -->
+<div class="breaking-bar">
+  <div class="breaking-label">Breaking</div>
+  <div class="breaking-ticker">
+    <div class="breaking-ticker-inner" id="ticker">
+      <span>Harga BBM non-subsidi naik mulai tengah malam</span>
+      <span>KPK tangkap pejabat kementerian terkait suap proyek infrastruktur</span>
+      <span>Timnas Indonesia lolos ke babak final Piala AFF 2026</span>
+      <span>Bank Indonesia pertahankan suku bunga acuan di 5,75%</span>
+      <span>Presiden resmikan jalan tol trans-Kalimantan sepanjang 450 km</span>
+      <span>Startup unicorn Indonesia ke-12 raih valuasi 1 miliar dolar</span>
+      <span>Gempa 5,4 SR guncang Maluku, tidak berpotensi tsunami</span>
+      <span>Dolar AS kembali melemah ke Rp 15.820 di awal perdagangan pagi</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-main">
+    <div class="logo">
+      <div class="logo-icon">B</div>
+      <div class="logo-text">
+        <h1>Berita <span>Nusantara</span></h1>
+        <p>Portal Berita Terpercaya Indonesia</p>
+      </div>
+    </div>
+    <div class="header-search">
+      <input type="text" placeholder="Cari berita, topik, atau penulis…">
+      <button class="search-btn">🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button class="subscribe-btn">✉ Langganan</button>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="active">Beranda</a>
+      <a href="#">Nasional</a>
+      <a href="#">Ekonomi</a>
+      <a href="#">Teknologi</a>
+      <a href="#">Otomotif</a>
+      <a href="#">Olahraga</a>
+      <a href="#">Hiburan</a>
+      <a href="#">Internasional</a>
+    </div>
+  </nav>
+</header>
+
+<!-- MAIN PAGE -->
+<div class="page-wrapper">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section fade-in">
+    <div class="hero-grid">
+      <!-- MAIN HERO ARTICLE -->
+      <div class="hero-main" onclick="scrollToArticle()">
+        <div class="img-placeholder hero-img" style="height:100%;position:absolute;inset:0;">
+          <span>Foto: Pasar Cabai Tradisional</span>
+        </div>
+        <div class="hero-overlay">
+          <span class="hero-cat">Ekonomi</span>
+          <h2 class="hero-title">Harga Cabai Melonjak 40 Persen di Berbagai Daerah Indonesia</h2>
+          <div class="hero-meta">
+            <span>✍ Ahmad Fauzi Rahardjo</span>
+            <span>📅 11 Juni 2026</span>
+            <span>⏱ 8 menit baca</span>
+            <span>👁 124.5K pembaca</span>
+          </div>
+        </div>
+      </div>
+      <!-- SECONDARY 1 -->
+      <div class="hero-secondary">
+        <div class="img-placeholder sec-img"><span>AI Indonesia</span></div>
+        <div class="sec-body">
+          <div class="sec-cat">Teknologi</div>
+          <div class="sec-title">Ekosistem AI Indonesia Semakin Berkembang, Pemerintah Dorong Riset Nasional</div>
+          <div class="sec-meta">
+            <span>Rina Maharani</span>
+            <span>·</span>
+            <span>3 jam lalu</span>
+          </div>
+        </div>
+      </div>
+      <!-- SECONDARY 2 -->
+      <div class="hero-secondary">
+        <div class="img-placeholder sec-img"><span>Timnas Indonesia</span></div>
+        <div class="sec-body">
+          <div class="sec-cat">Olahraga</div>
+          <div class="sec-title">Timnas Indonesia Fokus Persiapan Jelang Turnamen, Pelatih Optimistis</div>
+          <div class="sec-meta">
+            <span>Budi Santoso</span>
+            <span>·</span>
+            <span>5 jam lalu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT GRID -->
+  <div class="content-grid">
+    <!-- MAIN COLUMN -->
+    <main>
+
+      <!-- FULL ARTICLE -->
+      <article class="article-full fade-in" id="main-article">
+        <div class="article-header">
+          <div class="article-cat-badge">🏷 Ekonomi</div>
+          <h1 class="article-title">Harga Cabai Melonjak 40 Persen di Berbagai Daerah Indonesia: Analisis Mendalam atas Krisis Komoditas Dapur Rakyat</h1>
+          <p class="article-subtitle">Kenaikan harga cabai yang mencapai 40 persen dalam sebulan terakhir memukul daya beli masyarakat dan mengancam inflasi pangan nasional. Berbagai faktor dari cuaca ekstrem hingga rantai distribusi yang panjang menjadi biang keladi krisis ini.</p>
+          <div class="article-byline">
+            <div class="byline-left">
+              <div class="author-avatar">AF</div>
+              <div class="author-info">
+                <strong>Ahmad Fauzi Rahardjo</strong>
+                <span>Redaktur Ekonomi &amp; Bisnis · Berita Nusantara</span>
+              </div>
+            </div>
+            <div class="article-stats">
+              <span>📅 11 Juni 2026, 06:15 WIB</span>
+              <span>⏱ 8 menit</span>
+              <span>👁 124.5K</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-row">
+          <span class="share-label">Bagikan:</span>
+          <button class="share-btn fb" onclick="shareArticle('Facebook')">📘 Facebook</button>
+          <button class="share-btn tw" onclick="shareArticle('X / Twitter')">𝕏 Twitter</button>
+          <button class="share-btn wa" onclick="shareArticle('WhatsApp')">💬 WhatsApp</button>
+          <button class="share-btn copy" onclick="copyLink()">🔗 Salin Tautan</button>
+          <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()">🔖 Simpan</button>
+        </div>
+
+        <div class="article-featured-img">
+          <div class="img-placeholder" style="height:380px;border-radius:8px;">
+            <span>Foto: Pedagang Cabai di Pasar Induk Kramat Jati, Jakarta</span>
+          </div>
+        </div>
+        <p class="img-caption">Pedagang cabai merah di Pasar Induk Kramat Jati, Jakarta, Selasa (10/6/2026). Harga cabai rawit merah tembus Rp 120.000 per kilogram. (Foto: Agus Kurnia/Berita Nusantara)</p>
+
+        <div class="article-body">
+          <p><strong>JAKARTA, Berita Nusantara</strong> – Harga cabai di berbagai pasar tradisional dan modern Indonesia melonjak drastis hingga 40 persen dalam kurun waktu satu bulan terakhir. Fenomena ini memicu kekhawatiran serius di kalangan ekonom, pelaku usaha kuliner, dan rumah tangga yang menjadikan cabai sebagai kebutuhan pokok sehari-hari.</p>
+
+          <p>Berdasarkan data yang dihimpun Berita Nusantara dari Pusat Informasi Harga Pangan Strategis (PIHPS) Nasional per Senin (10/6/2026), harga cabai rawit merah di Jakarta telah menyentuh angka Rp 118.000 hingga Rp 125.000 per kilogram. Angka tersebut melonjak tajam dibandingkan harga normal yang berkisar antara Rp 70.000 hingga Rp 85.000 per kilogram pada bulan lalu.</p>
+
+          <div class="data-box">
+            <h3>📊 Data Harga Cabai Nasional — Juni 2026</h3>
+            <div class="data-grid">
+              <div class="data-item"><div class="data-num">Rp 125K</div><div class="data-label">Cabai Rawit Merah / kg</div></div>
+              <div class="data-item"><div class="data-num">+40%</div><div class="data-label">Kenaikan dalam 30 hari</div></div>
+              <div class="data-item"><div class="data-num">23</div><div class="data-label">Provinsi terdampak</div></div>
+            </div>
+          </div>
+
+          <p>Kenaikan ini tidak hanya terjadi di Ibu Kota. Pantauan di berbagai kota besar menunjukkan pola serupa: Surabaya (Rp 110.000/kg), Medan (Rp 108.000/kg), Makassar (Rp 115.000/kg), dan Denpasar (Rp 130.000/kg). Kondisi paling parah terpantau di kawasan Indonesia Timur di mana infrastruktur distribusi masih sangat terbatas.</p>
+
+          <h2>Cuaca Ekstrem Picu Gagal Panen</h2>
+
+          <p>Kepala Badan Meteorologi, Klimatologi, dan Geofisika (BMKG), Dr. Hendra Wibisono, menjelaskan bahwa anomali cuaca yang terjadi sejak awal tahun menjadi faktor utama. La Niña moderat yang masih berlangsung memicu curah hujan tinggi di sentra-sentra produksi cabai di Jawa Tengah, Jawa Timur, dan Sulawesi Selatan.</p>
+
+          <blockquote>
+            "Curah hujan yang 30 hingga 40 persen di atas normal sepanjang Maret–Mei 2026 menyebabkan peningkatan signifikan serangan jamur Phytophthora capsici dan antraknosa pada tanaman cabai. Diperkirakan 35 persen dari total lahan cabai nasional mengalami gagal panen parsial hingga total."
+            <cite>— Dr. Hendra Wibisono, Kepala BMKG</cite>
+          </blockquote>
+
+          <p>Sentra produksi terbesar di Kabupaten Kediri dan Blitar, Jawa Timur yang biasanya menyuplai 28 persen kebutuhan cabai nasional, melaporkan penurunan produksi hingga 60 persen. Para petani mengaku merugi besar karena biaya produksi yang sudah dikeluarkan tidak sebanding dengan hasil panen yang mereka dapatkan.</p>
+
+          <h2>Rantai Distribusi yang Panjang Memperparah Situasi</h2>
+
+          <p>Pakar ekonomi pertanian dari Institut Pertanian Bogor (IPB), Prof. Dr. Bambang Hermanto, menyoroti permasalahan struktural pada rantai distribusi cabai yang selama ini luput dari perhatian. Menurutnya, harga cabai dari tingkat petani ke konsumen akhir bisa mengalami markup hingga 300 persen akibat rantai perantara yang panjang dan tidak efisien.</p>
+
+          <blockquote>
+            "Petani menjual cabai dengan harga Rp 30.000 per kilogram, namun di pasar konsumen harganya sudah Rp 120.000. Selisih Rp 90.000 itu mengalir ke tengkulak, pedagang besar, pedagang grosir, hingga pedagang eceran. Inilah yang harus direformasi secara sistematis dan terstruktur."
+            <cite>— Prof. Dr. Bambang Hermanto, Guru Besar Ekonomi Pertanian IPB</cite>
+          </blockquote>
+
+          <p>Data dari Kementerian Perdagangan mengungkapkan bahwa rata-rata cabai berpindah tangan sebanyak 4 hingga 6 kali sebelum sampai ke konsumen. Setiap perpindahan tangan menambah biaya logistik, handling, susut bobot, dan margin keuntungan. Belum lagi biaya sewa kios di pasar modern yang terus meningkat setiap tahun.</p>
+
+          <div class="highlight-box">
+            ⚠️ <strong>Catatan Penting:</strong> Cabai termasuk dalam kelompok komoditas volatile food yang memiliki bobot 0,18 persen dalam penghitungan Indeks Harga Konsumen (IHK). Kenaikan 40 persen pada cabai secara teoritis dapat menyumbang inflasi sebesar 0,07 persen secara langsung, belum termasuk efek tidak langsung melalui sektor kuliner dan industri pengolahan.
+          </div>
+
+          <h2>Dampak pada Pelaku Usaha Kuliner</h2>
+
+          <p>Federasi Pengusaha Kuliner Indonesia (FPKI) melaporkan bahwa sekitar 65 persen warung makan, restoran, dan usaha kuliner kecil di seluruh Indonesia terdampak langsung oleh kenaikan harga cabai. Sebagian pelaku usaha terpaksa menaikkan harga menu antara 8 hingga 15 persen, sementara sebagian lainnya memilih mengurangi porsi atau mengubah resep demi mempertahankan harga jual.</p>
+
+          <p>Joko Widagdo, pemilik jaringan rumah makan Padang dengan 12 cabang di Jakarta, mengaku pusing tujuh keliling. "Masakan Padang itu identik dengan penggunaan cabai yang banyak. Tidak ada pilihan lain selain menaikkan harga jual, tapi kami khawatir pelanggan kabur. Ini dilema yang sangat berat bagi kami para pengusaha kecil," ujarnya dengan nada lelah saat ditemui Berita Nusantara di warungnya di kawasan Tebet, Jakarta Selatan.</p>
+
+          <h2>Respons Pemerintah: Operasi Pasar dan Impor Darurat</h2>
+
+          <p>Merespons kondisi ini, Kementerian Pertanian (Kementan) mengaktifkan protokol Gerakan Stabilisasi Harga Pangan Bergejolak (GSHPB). Menteri Pertanian, Ir. Dian Purnama, menyatakan pemerintah akan menggelontorkan dana cadangan stabilisasi pangan sebesar Rp 450 miliar untuk operasi pasar di 50 kota besar dan menengah di seluruh Indonesia.</p>
+
+          <p>Tidak hanya itu, pemerintah juga membuka kran impor darurat cabai dari Vietnam, Thailand, dan India dengan total volume 15.000 ton. Langkah ini dikritik oleh sejumlah asosiasi petani yang menilai impor akan semakin merugikan petani lokal yang sedang berjuang pulih dari gagal panen.</p>
+
+          <blockquote>
+            "Kami sangat berkeberatan dengan keputusan impor cabai ini. Petani kami butuh dukungan untuk bangkit, bukan dihantam oleh produk impor yang harganya lebih murah. Pemerintah harus berpihak pada petani, bukan hanya pada konsumen perkotaan."
+            <cite>— Suyitno, Ketua Umum Himpunan Kerukunan Tani Indonesia (HKTI)</cite>
+          </blockquote>
+
+          <h2>Proyeksi ke Depan: Kapan Harga Akan Normal?</h2>
+
+          <p>Para analis dari Lembaga Penelitian Ekonomi dan Masyarakat (LPEM) Universitas Indonesia memperkirakan harga cabai akan mulai berangsur normal pada pertengahan Juli 2026, bertepatan dengan masa panen raya di sentra-sentra produksi yang tidak terdampak cuaca ekstrem. Namun, normalisasi penuh diperkirakan baru akan tercapai pada September 2026.</p>
+
+          <p>Skenario terburuk, menurut Dr. Kartika Sari dari LPEM UI, adalah jika La Niña berlanjut lebih panjang dari prediksi atau terjadi lonjakan permintaan menjelang bulan-bulan tertentu. "Kita harus bersiap menghadapi kemungkinan harga cabai tetap tinggi hingga akhir tahun jika kondisi cuaca tidak membaik secara signifikan," tegasnya.</p>
+
+          <h2>Rekomendasi Jangka Panjang</h2>
+
+          <p>Berbagai pihak sepakat bahwa kenaikan harga cabai yang terjadi berulang kali setiap tahun menunjukkan adanya kelemahan struktural dalam sistem pangan nasional. Beberapa rekomendasi mendesak yang perlu segera diimplementasikan antara lain: pengembangan sistem cold chain terintegrasi dari petani ke konsumen, diversifikasi sentra produksi ke wilayah timur Indonesia, pengembangan varietas cabai tahan cuaca ekstrem, digitalisasi sistem distribusi, serta penguatan peran koperasi petani dalam menekan dominasi tengkulak.</p>
+
+          <p>Badan Pangan Nasional (Bapanas) juga tengah menyusun peta jalan ketahanan pangan 2026–2030 yang secara khusus memasukkan komoditas cabai sebagai prioritas stabilisasi. Rencana ini mencakup pembangunan 150 gudang penyimpanan modern berpendingin di sentra produksi dan 500 titik distribusi langsung petani-ke-pasar yang akan menghilangkan 3 lapisan rantai perantara.</p>
+
+          <p>Sementara itu, masyarakat diminta untuk tidak melakukan panic buying yang justru akan memperburuk kelangkaan di pasar. Pemerintah mengimbau konsumen untuk memanfaatkan operasi pasar yang digelar di berbagai titik strategis di kota-kota besar, di mana cabai dijual dengan harga di bawah harga pasar dengan mekanisme subsidi langsung dari APBN.</p>
+
+          <p><em>Laporan ini merupakan bagian dari serial investigasi "Krisis Pangan Indonesia 2026" yang diterbitkan Berita Nusantara. Kontributor: Dewi Lestari (Surabaya), Fajar Nugroho (Makassar), Putri Handayani (Medan). Editor: Ir. Susilo Bambang Nugroho.</em></p>
+        </div>
+
+        <div class="article-tags">
+          <span class="tags-label">🏷 Topik:</span>
+          <span class="tag">#HargaCabai</span>
+          <span class="tag">#InflasiPangan</span>
+          <span class="tag">#Ekonomi</span>
+          <span class="tag">#PertanianIndonesia</span>
+          <span class="tag">#KetahananPangan</span>
+          <span class="tag">#CabaiMerah</span>
+        </div>
+      </article>
+
+      <!-- RELATED ARTICLES -->
+      <section class="related-section fade-in">
+        <h2 class="section-heading">Berita Terkait</h2>
+        <div class="related-grid">
+          <div class="card">
+            <div class="img-placeholder card-img"><span>Beras</span></div>
+            <div class="card-body">
+              <div class="card-cat">Ekonomi</div>
+              <div class="card-title">Harga Beras Premium Turun Tipis Usai Operasi Pasar Masif Bulog</div>
+              <div class="card-date">10 Jun 2026 · 4 mnt</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="img-placeholder card-img"><span>Inflasi</span></div>
+            <div class="card-body">
+              <div class="card-cat">Ekonomi</div>
+              <div class="card-title">Inflasi Mei 2026 Sentuh 3,2%, Pangan Jadi Pendorong Utama</div>
+              <div class="card-date">8 Jun 2026 · 5 mnt</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="img-placeholder card-img"><span>Pertanian</span></div>
+            <div class="card-body">
+              <div class="card-cat">Nasional</div>
+              <div class="card-title">Kementan Kucurkan Rp 2 Triliun untuk Modernisasi Pertanian Hortikultura</div>
+              <div class="card-date">7 Jun 2026 · 6 mnt</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="img-placeholder card-img"><span>UMKM</span></div>
+            <div class="card-body">
+              <div class="card-cat">Ekonomi</div>
+              <div class="card-title">UMKM Kuliner Butuh Perlindungan Ganda dari Gejolak Harga Bahan Baku</div>
+              <div class="card-date">6 Jun 2026 · 7 mnt</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MORE NEWS GRID -->
+      <section class="news-grid-section fade-in">
+        <h2 class="section-heading">Berita Lainnya</h2>
+        <div class="news-grid">
+          <div class="news-card">
+            <div class="news-card-img-wrap">
+              <div class="img-placeholder news-card-img"><span>AI Nasional</span></div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-cat">Teknologi</div>
+              <div class="news-card-title">AI Indonesia Semakin Berkembang, Lahirkan Inovasi Lokal Kelas Dunia</div>
+              <p class="news-card-excerpt">Tujuh startup AI Indonesia berhasil masuk daftar Top 100 AI Companies Asia Pacific 2026 versi Tech in Asia, menandai babak baru kebangkitan teknologi lokal.</p>
+              <div class="news-card-footer"><span>Rina Maharani</span><span>3 jam lalu</span></div>
+            </div>
+          </div>
+          <div class="news-card">
+            <div class="news-card-img-wrap">
+              <div class="img-placeholder news-card-img"><span>Infrastruktur</span></div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-cat">Nasional</div>
+              <div class="news-card-title">Infrastruktur Nasional Bertambah Pesat: 12 Proyek Strategis Rampung di Semester I</div>
+              <p class="news-card-excerpt">Pemerintah merampungkan 12 proyek infrastruktur strategis nasional senilai total Rp 480 triliun pada semester pertama 2026, termasuk tol, pelabuhan, dan bendungan.</p>
+              <div class="news-card-footer"><span>Hendra Kusuma</span><span>5 jam lalu</span></div>
+            </div>
+          </div>
+          <div class="news-card">
+            <div class="news-card-img-wrap">
+              <div class="img-placeholder news-card-img"><span>Startup</span></div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-cat">Ekonomi</div>
+              <div class="news-card-title">Startup Indonesia Raih Pendanaan Baru Senilai 120 Juta Dolar dari Investor Global</div>
+              <p class="news-card-excerpt">GoFintech Indonesia menjadi startup fintech terbaru yang mendapatkan suntikan dana Series C senilai 120 juta dolar AS dari konsorsium investor Singapura dan Amerika Serikat.</p>
+              <div class="news-card-footer"><span>Dian Pertiwi</span><span>7 jam lalu</span></div>
+            </div>
+          </div>
+          <div class="news-card">
+            <div class="news-card-img-wrap">
+              <div class="img-placeholder news-card-img"><span>EV</span></div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-cat">Otomotif</div>
+              <div class="news-card-title">Tren Kendaraan Listrik Melonjak 380%, Indonesia Jadi Pasar EV Terbesar ASEAN</div>
+              <p class="news-card-excerpt">Penjualan kendaraan listrik di Indonesia mencapai 285.000 unit pada Januari–Mei 2026, melonjak 380 persen dibanding periode yang sama tahun lalu.</p>
+              <div class="news-card-footer"><span>Agus Santoso</span><span>9 jam lalu</span></div>
+            </div>
+          </div>
+          <div class="news-card">
+            <div class="news-card-img-wrap">
+              <div class="img-placeholder news-card-img"><span>Keamanan Digital</span></div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-cat">Teknologi</div>
+              <div class="news-card-title">Tips Keamanan Digital 2026: Lindungi Data Pribadi di Era AI dan Deepfake</div>
+              <p class="news-card-excerpt">Pakar keamanan siber Universitas Gadjah Mada membagikan panduan praktis melindungi identitas digital dari ancaman kejahatan siber yang semakin canggih di era AI generatif.</p>
+              <div class="news-card-footer"><span>Yanti Anggraini</span><span>11 jam lalu</span></div>
+            </div>
+          </div>
+          <div class="news-card">
+            <div class="news-card-img-wrap">
+              <div class="img-placeholder news-card-img"><span>Timnas</span></div>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-cat">Olahraga</div>
+              <div class="news-card-title">Timnas Indonesia Fokus Persiapan Turnamen, Shin Tae-yong Panggil 26 Pemain Terbaik</div>
+              <p class="news-card-excerpt">Pelatih kepala Timnas Indonesia, Shin Tae-yong, memanggil 26 pemain pilihan untuk menjalani pemusatan latihan intensif selama tiga pekan menjelang Piala AFF 2026.</p>
+              <div class="news-card-footer"><span>Budi Santoso</span><span>13 jam lalu</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="load-more-wrap">
+          <button class="load-more-btn" onclick="showToast('Memuat lebih banyak berita…')">Muat Lebih Banyak ↓</button>
+        </div>
+      </section>
+
+      <!-- COMMENTS -->
+      <section class="comments-section fade-in">
+        <h2 class="section-heading">Komentar (48)</h2>
+        <div class="comment-form">
+          <input type="text" placeholder="Nama lengkap Anda">
+          <textarea placeholder="Tulis komentar Anda… (tetap jaga kesopanan dan fakta)"></textarea>
+          <button class="comment-submit" onclick="submitComment()">Kirim Komentar</button>
+        </div>
+        <div id="comments-list">
+          <div class="comment-item">
+            <div class="comment-head">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">SW</div>
+              <div>
+                <div class="comment-name">Sri Wahyuni</div>
+                <div style="font-size:11px;color:var(--text-muted)">Ibu rumah tangga · Yogyakarta</div>
+              </div>
+              <div class="comment-time">2 jam lalu</div>
+            </div>
+            <div class="comment-text">Sudah capai banget dengan naiknya harga cabai. Setiap hari masak, makin susah. Pemerintah harus lebih serius tangani ini, jangan cuma wacana saja. Rakyat kecil yang merasakan langsung dampaknya!</div>
+            <div class="comment-actions">
+              <span class="comment-action" onclick="likeComment(this)">👍 Suka (234)</span>
+              <span class="comment-action">💬 Balas</span>
+              <span class="comment-action">⚠ Laporkan</span>
+            </div>
+          </div>
+          <div class="comment-item">
+            <div class="comment-head">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#059669,#34D399)">RP</div>
+              <div>
+                <div class="comment-name">Rizky Pratama</div>
+                <div style="font-size:11px;color:var(--text-muted)">Petani Cabai · Kediri</div>
+              </div>
+              <div class="comment-time">4 jam lalu</div>
+            </div>
+            <div class="comment-text">Sebagai petani cabai yang gagal panen, saya minta pemerintah jangan langsung buka impor. Kami butuh bantuan benih unggul, akses pupuk bersubsidi, dan asuransi pertanian. Kalau langsung impor, kami makin terpukul dua kali.</div>
+            <div class="comment-actions">
+              <span class="comment-action" onclick="likeComment(this)">👍 Suka (189)</span>
+              <span class="comment-action">💬 Balas</span>
+              <span class="comment-action">⚠ Laporkan</span>
+            </div>
+          </div>
+          <div class="comment-item">
+            <div class="comment-head">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#D97706,#FCD34D)">HA</div>
+              <div>
+                <div class="comment-name">Herman Adi Kusuma</div>
+                <div style="font-size:11px;color:var(--text-muted)">Pengamat Ekonomi · Jakarta</div>
+              </div>
+              <div class="comment-time">6 jam lalu</div>
+            </div>
+            <div class="comment-text">Masalah harga cabai ini sudah terjadi berulang kali setiap tahun. Sudah waktunya pemerintah membangun sistem cold storage terintegrasi dan digitalisasi rantai distribusi. Teknologi blockchain bisa dipakai untuk transparansi harga dari petani ke konsumen.</div>
+            <div class="comment-actions">
+              <span class="comment-action" onclick="likeComment(this)">👍 Suka (142)</span>
+              <span class="comment-action">💬 Balas</span>
+              <span class="comment-action">⚠ Laporkan</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Weather -->
+      <div class="widget fade-in">
+        <div class="widget-title"><span class="wt-icon">🌤</span> Cuaca Hari Ini</div>
+        <div class="weather-widget">
+          <div class="weather-city">📍 Jakarta, Indonesia</div>
+          <div class="weather-icon">⛅</div>
+          <div class="weather-temp">29<sup>°C</sup></div>
+          <div class="weather-desc">Berawan Sebagian, Cerah</div>
+          <div class="weather-extra">
+            <span>💧 78%</span>
+            <span>💨 14 km/j</span>
+            <span>👁 10 km</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exchange Rate -->
+      <div class="widget fade-in">
+        <div class="widget-title"><span class="wt-icon">💱</span> Nilai Tukar Rupiah</div>
+        <div class="exchange-item">
+          <span><span class="exchange-flag">🇺🇸</span><span class="exchange-cur">USD / IDR</span></span>
+          <span><span class="exchange-val">15.820</span><span class="exchange-chg chg-dn">▼ 0,12%</span></span>
+        </div>
+        <div class="exchange-item">
+          <span><span class="exchange-flag">🇪🇺</span><span class="exchange-cur">EUR / IDR</span></span>
+          <span><span class="exchange-val">17.245</span><span class="exchange-chg chg-up">▲ 0,08%</span></span>
+        </div>
+        <div class="exchange-item">
+          <span><span class="exchange-flag">🇸🇬</span><span class="exchange-cur">SGD / IDR</span></span>
+          <span><span class="exchange-val">11.680</span><span class="exchange-chg chg-up">▲ 0,15%</span></span>
+        </div>
+        <div class="exchange-item">
+          <span><span class="exchange-flag">🇯🇵</span><span class="exchange-cur">JPY / IDR</span></span>
+          <span><span class="exchange-val">104,6</span><span class="exchange-chg chg-dn">▼ 0,04%</span></span>
+        </div>
+        <div class="exchange-item">
+          <span><span class="exchange-flag">🇨🇳</span><span class="exchange-cur">CNY / IDR</span></span>
+          <span><span class="exchange-val">2.184</span><span class="exchange-chg chg-up">▲ 0,22%</span></span>
+        </div>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:10px;text-align:right;">Update: 07:30 WIB · Sumber: Bank Indonesia</p>
+      </div>
+
+      <!-- Popular News -->
+      <div class="widget fade-in">
+        <div class="widget-title"><span class="wt-icon">🔥</span> Berita Terpopuler</div>
+        <div class="popular-item">
+          <div class="pop-num">1</div>
+          <div>
+            <div class="pop-title">Harga Cabai Melonjak 40 Persen di Berbagai Daerah Indonesia</div>
+            <div class="pop-meta">124.5K pembaca · Ekonomi</div>
+          </div>
+        </div>
+        <div class="popular-item">
+          <div class="pop-num two">2</div>
+          <div>
+            <div class="pop-title">Timnas Indonesia Lolos ke Final Piala AFF 2026 Usai Tundukkan Vietnam</div>
+            <div class="pop-meta">98.2K pembaca · Olahraga</div>
+          </div>
+        </div>
+        <div class="popular-item">
+          <div class="pop-num three">3</div>
+          <div>
+            <div class="pop-title">Gempa 5,4 SR Guncang Ternate, Warga Sempat Panik</div>
+            <div class="pop-meta">76.8K pembaca · Nasional</div>
+          </div>
+        </div>
+        <div class="popular-item">
+          <div class="pop-num three" style="background:var(--gray-400)">4</div>
+          <div>
+            <div class="pop-title">Startup Unicorn ke-12 Indonesia Resmi Lahir, Valuasi USD 1 Miliar</div>
+            <div class="pop-meta">65.1K pembaca · Ekonomi</div>
+          </div>
+        </div>
+        <div class="popular-item">
+          <div class="pop-num three" style="background:var(--gray-400)">5</div>
+          <div>
+            <div class="pop-title">KPK Tetapkan Tersangka Baru Kasus Korupsi Proyek Jalan Tol</div>
+            <div class="pop-meta">54.7K pembaca · Nasional</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending -->
+      <div class="widget fade-in">
+        <div class="widget-title"><span class="wt-icon">📈</span> Trending Hari Ini</div>
+        <div class="trend-item"><div class="trend-rank">01</div><div class="trend-title">Harga Cabai 2026</div><div class="trend-count">12.4K pencarian</div></div>
+        <div class="trend-item"><div class="trend-rank">02</div><div class="trend-title">Piala AFF Indonesia</div><div class="trend-count">9.8K pencarian</div></div>
+        <div class="trend-item"><div class="trend-rank">03</div><div class="trend-title">KPK tersangka baru</div><div class="trend-count">8.1K pencarian</div></div>
+        <div class="trend-item"><div class="trend-rank">04</div><div class="trend-title">AI Indonesia 2026</div><div class="trend-count">7.5K pencarian</div></div>
+        <div class="trend-item"><div class="trend-rank">05</div><div class="trend-title">Kendaraan listrik murah</div><div class="trend-count">6.9K pencarian</div></div>
+        <div class="trend-item"><div class="trend-rank">06</div><div class="trend-title">Rupiah dolar hari ini</div><div class="trend-count">5.2K pencarian</div></div>
+      </div>
+
+      <!-- Editor Picks -->
+      <div class="widget fade-in">
+        <div class="widget-title"><span class="wt-icon">✏️</span> Pilihan Editor</div>
+        <div class="editor-item">
+          <div class="img-placeholder editor-thumb"><span>Foto</span></div>
+          <div>
+            <div class="editor-title">Revolusi Pendidikan Digital: Bagaimana AI Mengubah Cara Belajar Anak Indonesia</div>
+            <div class="editor-meta">Teknologi · 8 Jun 2026</div>
+          </div>
+        </div>
+        <div class="editor-item">
+          <div class="img-placeholder editor-thumb"><span>Foto</span></div>
+          <div>
+            <div class="editor-title">Investigasi: Limbah Industri Masih Cemari 14 Sungai Besar di Pulau Jawa</div>
+            <div class="editor-meta">Lingkungan · 7 Jun 2026</div>
+          </div>
+        </div>
+        <div class="editor-item">
+          <div class="img-placeholder editor-thumb"><span>Foto</span></div>
+          <div>
+            <div class="editor-title">Generasi Sandwich: Beban Ganda Milenial Indonesia di Tengah Tekanan Ekonomi</div>
+            <div class="editor-meta">Sosial · 5 Jun 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hashtags -->
+      <div class="widget fade-in">
+        <div class="widget-title"><span class="wt-icon">#</span> Hashtag Populer</div>
+        <div class="hashtags">
+          <span class="hashtag">#HargaCabai <strong>12.4K</strong></span>
+          <span class="hashtag">#IndonesiaMaju <strong>9.1K</strong></span>
+          <span class="hashtag">#AFFINDONESIA <strong>8.7K</strong></span>
+          <span class="hashtag">#EkonomiRI <strong>7.3K</strong></span>
+          <span class="hashtag">#AIIndonesia <strong>6.9K</strong></span>
+          <span class="hashtag">#KendaraanListrik <strong>5.5K</strong></span>
+          <span class="hashtag">#StartupIndonesia <strong>4.8K</strong></span>
+          <span class="hashtag">#InflasiPangan <strong>4.2K</strong></span>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="widget newsletter-widget fade-in">
+        <div class="widget-title">✉ Newsletter Harian</div>
+        <p>Dapatkan ringkasan 5 berita terpenting hari ini langsung di kotak masuk email Anda setiap pagi pukul 07.00 WIB.</p>
+        <input type="email" class="newsletter-input" placeholder="email@anda.com">
+        <button class="newsletter-submit" onclick="subscribeNewsletter()">Langganan Gratis ✓</button>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">B</div>
+        <div class="logo-text">
+          <h1>Berita <span>Nusantara</span></h1>
+          <p style="color:var(--gray-500)">PORTAL BERITA INDONESIA</p>
+        </div>
+      </div>
+      <p>Media online terpercaya Indonesia yang menghadirkan berita aktual, mendalam, dan berimbang untuk masyarakat Nusantara sejak 2010.</p>
+      <div class="footer-social">
+        <a href="#" class="fsoc" title="Facebook">f</a>
+        <a href="#" class="fsoc" title="Twitter/X">𝕏</a>
+        <a href="#" class="fsoc" title="Instagram">ig</a>
+        <a href="#" class="fsoc" title="YouTube">▶</a>
+        <a href="#" class="fsoc" title="TikTok">tk</a>
+        <a href="#" class="fsoc" title="Telegram">tg</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Rubrik</h4>
+      <ul>
+        <li><a href="#">Nasional</a></li>
+        <li><a href="#">Ekonomi & Bisnis</a></li>
+        <li><a href="#">Teknologi</a></li>
+        <li><a href="#">Otomotif</a></li>
+        <li><a href="#">Olahraga</a></li>
+        <li><a href="#">Hiburan</a></li>
+        <li><a href="#">Internasional</a></li>
+        <li><a href="#">Gaya Hidup</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Perusahaan</h4>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Redaksi</a></li>
+        <li><a href="#">Karier</a></li>
+        <li><a href="#">Iklan & Kerjasama</a></li>
+        <li><a href="#">Pedoman Media Siber</a></li>
+        <li><a href="#">Kode Etik Jurnalistik</a></li>
+        <li><a href="#">Kontak Redaksi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informasi</h4>
+      <ul>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">Disclaimer</a></li>
+        <li><a href="#">Sitemap</a></li>
+        <li><a href="#">RSS Feed</a></li>
+        <li><a href="#">Koreksi &amp; Hak Jawab</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-mid">
+    <div class="footer-mid-inner">
+      <div class="footer-links">
+        <a href="#">Tentang Kami</a>
+        <a href="#">Redaksi</a>
+        <a href="#">Pedoman Media Siber</a>
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Disclaimer</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Kontak</a>
+      </div>
+      <div class="footer-certif">
+        <span class="cert-badge">DEWAN PERS ✓</span>
+        <span class="cert-badge">ISO 27001</span>
+        <span class="cert-badge">SSL SECURE</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">
+      © 2026 PT Berita Nusantara Media. Semua hak cipta dilindungi. Terdaftar di <a href="#">Dewan Pers Indonesia</a>. 
+      Alamat: Jl. Gatot Subroto Kav. 35–36, Jakarta Selatan 12950. Telp: (021) 520-7890.
+    </div>
+    <div class="footer-secret" id="secretBtn" onclick="openDemoModal()">v2.6.1 · sys</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">↑</button>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- DEMO MODAL -->
+<div class="modal-overlay" id="demoModal">
+  <div class="modal-box">
+    <div class="modal-title">🛠 Mode Demo — Berita Nusantara</div>
+    <div class="modal-body">
+      <p style="margin-bottom:10px;">Ini adalah portal berita demo yang dibuat untuk keperluan presentasi, portofolio, atau pengembangan UI.</p>
+      <p style="margin-bottom:10px;"><strong>Fitur aktif dalam demo ini:</strong></p>
+      <ul style="margin-left:16px;margin-bottom:10px;font-size:13.5px;line-height:1.9;">
+        <li>✅ Breaking news ticker otomatis</li>
+        <li>✅ Dark / light mode toggle</li>
+        <li>✅ Scroll progress bar</li>
+        <li>✅ Bookmark artikel (tersimpan lokal)</li>
+        <li>✅ Share ke media sosial</li>
+        <li>✅ Fade-in scroll animation</li>
+        <li>✅ Back to top button</li>
+        <li>✅ Komentar interaktif</li>
+        <li>✅ Toast notifications</li>
+        <li>✅ Desain full responsive</li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--text-muted);">Konten berita, data, dan gambar bersifat fiktif untuk keperluan demonstrasi.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-close-btn" onclick="closeDemoModal()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== SCROLL PROGRESS =====
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('scroll-progress');
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  el.style.width = pct + '%';
+  const bt = document.getElementById('back-top');
+  bt.classList.toggle('visible', window.scrollY > 500);
+});
+
+// ===== DARK MODE =====
+const toggleBtn = document.getElementById('darkToggle');
+const html = document.documentElement;
+let dark = localStorage.getItem('bn-dark') === '1';
+applyTheme();
+toggleBtn.addEventListener('click', () => {
+  dark = !dark;
+  localStorage.setItem('bn-dark', dark ? '1' : '0');
+  applyTheme();
+});
+function applyTheme() {
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  toggleBtn.textContent = dark ? '☀️' : '🌙';
+}
+
+// ===== FADE IN OBSERVER =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== TOAST =====
+function showToast(msg, duration = 3000) {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), duration);
+}
+
+// ===== SHARE =====
+function shareArticle(platform) {
+  showToast('Membuka ' + platform + ' untuk berbagi…');
+}
+function copyLink() {
+  navigator.clipboard?.writeText(window.location.href).catch(() => {});
+  showToast('✅ Tautan berhasil disalin!');
+}
+
+// ===== BOOKMARK =====
+let bookmarked = false;
+function toggleBookmark() {
+  bookmarked = !bookmarked;
+  const btn = document.getElementById('bookmarkBtn');
+  btn.classList.toggle('active', bookmarked);
+  btn.textContent = bookmarked ? '🔖 Tersimpan ✓' : '🔖 Simpan';
+  showToast(bookmarked ? '✅ Artikel disimpan ke Bookmark!' : '🗑 Bookmark dihapus');
+}
+
+// ===== COMMENT =====
+function submitComment() {
+  showToast('✅ Komentar Anda sedang ditinjau oleh moderator.');
+}
+function likeComment(el) {
+  const match = el.textContent.match(/\((\d+)\)/);
+  if (match) {
+    const n = parseInt(match[1]) + 1;
+    el.textContent = el.textContent.replace(/\(\d+\)/, '(' + n + ')');
+  }
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+  showToast('📧 Terima kasih! Konfirmasi telah dikirim ke email Anda.');
+}
+
+// ===== SCROLL TO ARTICLE =====
+function scrollToArticle() {
+  document.getElementById('main-article')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== DEMO MODAL =====
+function openDemoModal() {
+  document.getElementById('demoModal').classList.add('open');
+}
+function closeDemoModal() {
+  document.getElementById('demoModal').classList.remove('open');
+}
+document.getElementById('demoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeDemoModal();
+});
+
+// ===== TICKER LOOP =====
+const ticker = document.getElementById('ticker');
+ticker.addEventListener('animationiteration', () => {});
+
+// ===== NAV ACTIVE HIGHLIGHT =====
+document.querySelectorAll('.nav-inner a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelectorAll('.nav-inner a').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+    showToast('Membuka rubrik: ' + this.textContent);
+  });
+});
+
+// ===== LIVE CLOCK =====
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  const clockEls = document.querySelectorAll('.top-bar-left span');
+  if (clockEls[1]) clockEls[1].textContent = `🕐 WIB ${h}:${m}:${s}`;
+}
+setInterval(updateClock, 1000);
+
+// ===== SEARCH =====
+document.querySelector('.header-search input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && this.value.trim()) {
+    showToast('🔍 Mencari: "' + this.value.trim() + '"…');
+  }
+});
+</script>
+    </script>
+</body>
+</html>   
